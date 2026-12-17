@@ -492,6 +492,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   const fmt=n=>n.toLocaleString("ru-RU").replace(/ |,/g," ");
   const tg="https://t.me/laza_sales_bot?start=site";
 
+  // Сколько упаковок в одной коробке (от владельца, 17.12.2026); сулугуни 1 кг — не задано
+  const BOX={"20g":45,"30g":30,"100g":9,"1kg":10,"50g":30};
+  function boxTxt(id,k){const n=BOX[k];if(!n||(id==="sulu"&&k==="1kg"))return "";
+    if(k==="1kg")return lang==="uz"?`qutida ${n} kg`:`в коробке ${n} кг`;
+    return lang==="uz"?`qutida ${n} dona`:`в коробке ${n} шт`;}
   function renderFilter(){
     const f=document.getElementById("filter"); f.innerHTML="";
     ["all",...ORDER].forEach(k=>{
@@ -519,7 +524,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
         img.src=`img/${p.id}_${k}.jpg`; img.alt=`${name} ${PACKS[k][lang]}`;
         sizes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pack===k)));
         const tiered = k==="1kg" && !p.cheese;
-        price.innerHTML=`<div><b class="num">${fmt(p.packs[k])}</b> <small>${T[lang].sum} ${k==="1kg"?T[lang].perKg:T[lang].perPack}</small>${tiered?`<br><small>${T[lang].tierNote}</small>`:""}</div><small>${k==="1kg"?T[lang].minKg:T[lang].minPcs}</small>`;
+        price.innerHTML=`<div><b class="num">${fmt(p.packs[k])}</b> <small>${T[lang].sum} ${k==="1kg"?T[lang].perKg:T[lang].perPack}</small>${tiered?`<br><small>${T[lang].tierNote}</small>`:""}</div><small>${k==="1kg"?T[lang].minKg:T[lang].minPcs}${boxTxt(p.id,k)?`<br><span style="white-space:nowrap">📦 ${boxTxt(p.id,k)}</span>`:""}</small>`;
       }
       keys.forEach(k=>{
         const b=document.createElement("button"); b.type="button"; b.className="size"; b.dataset.pack=k;
